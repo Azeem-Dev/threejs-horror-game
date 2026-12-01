@@ -1,0 +1,49 @@
+{
+  "project": "quiet-room",
+  "engine": "three.js",
+  "world": "small home quiet room",
+  "place": "5m x 4m x 3m room, window wall z=0, no outside model",
+  "timeOfDay": "soft daylight, no harsh noon",
+  "keyLight": {
+    "name": "windowSun",
+    "type": "DirectionalLight",
+    "color": "0xfff2d9",
+    "intensity": 1.85,
+    "source": "outside window wall z<0 through opening",
+    "softShadows": true
+  },
+  "supportLight": {
+    "name": "pendantPointLight",
+    "type": "PointLight",
+    "color": "0xffd7a8",
+    "intensity": 7.5,
+    "distance": 8.0,
+    "decay": 2.0,
+    "source": "small pendant lamp bulb"
+  },
+  "bounce": {
+    "name": "quietBounce",
+    "type": "HemisphereLight",
+    "sky": "0xd8e7f3",
+    "ground": "0x8a7a68",
+    "intensity": 0.32
+  },
+  "paletteHueFamily": "warm wood, low-chroma plaster, muted fabric, ceramic",
+  "colourRoles": {
+    "ground": "0x8b5a3c",
+    "wall": "0xd9d1c7",
+    "hero": "0x7b8b86",
+    "accent": "0xf2eee7",
+    "windowLight": "0xfff2d9",
+    "shadowGap": "0x141312"
+  },
+  "shares": { "ground": 70, "hero": 15, "accent": 5 },
+  "cameraLanguage": "45 mm equivalent, eye-level, no required move, optional orbit",
+  "seams": [],
+  "motionSystems": ["optional user orbit", "damped controls"],
+  "atmosphere": "none; no milky veil; no decorative particles",
+  "musicTrack": null,
+  "soundPalette": null,
+  "redraws": [],
+  "notes": "Chosen quiet defaults because no references and no requested invented look. No final render claimed."
+}

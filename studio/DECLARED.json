@@ -1,0 +1,12 @@
+{
+  "cuts": [],
+  "freezes": [],
+  "flashes": [],
+  "dissolves": [],
+  "ignore": [],
+  "why": {},
+  "tells": {
+    "real lamp emission": "A small emissive bulb and restrained shade emission mark the actual pendant light source; no bloom pass is added.",
+    "window transmission": "Window glass is transmissive and excluded from shadow/occluder bake logic; it is a real opening, not a glowing effect."
+  }
+}

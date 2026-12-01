@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101311" />
+    <title>Blackwood House</title>
+    <link rel="stylesheet" href="./src/hud.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Blackwood House game view"></canvas>
+
+    <div id="hud">
+      <p id="objective">Find the exit key and reach the east door.</p>
+      <div id="crosshair" aria-hidden="true"></div>
+      <div id="stats" aria-label="Player condition">
+        <label class="stat">
+          <span>Health</span>
+          <meter id="healthMeter" min="0" max="100" value="100"></meter>
+          <span id="healthValue" class="stat-value" aria-hidden="true">100</span>
+        </label>
+        <label class="stat">
+          <span>Stamina</span>
+          <meter id="staminaMeter" min="0" max="100" value="100"></meter>
+          <span id="staminaValue" class="stat-value" aria-hidden="true">100</span>
+        </label>
+        <label class="stat">
+          <span>Light</span>
+          <meter id="batteryMeter" min="0" max="100" value="100"></meter>
+          <span id="batteryValue" class="stat-value" aria-hidden="true">100</span>
+        </label>
+        <div id="gameStatus"></div>
+      </div>
+      <div id="prompt" class="hidden"></div>
+      <div id="message" role="status"></div>
+    </div>
+
+    <main id="startScreen">
+      <section id="startCard" aria-labelledby="gameTitle">
+        <h1 id="gameTitle">Blackwood<br />House</h1>
+        <p class="premise">Find the key. Reach the east door.<br />Keep out of sight.</p>
+        <button id="startBtn" type="button">Enter the house <span aria-hidden="true">→</span></button>
+
+        <details class="controls" open>
+          <summary>Controls</summary>
+          <dl>
+            <div><dt>Move</dt><dd><kbd>WASD</kbd></dd></div>
+            <div><dt>Look</dt><dd>Mouse</dd></div>
+            <div><dt>Sprint</dt><dd><kbd>Shift</kbd></dd></div>
+            <div><dt>Crouch</dt><dd><kbd>Ctrl</kbd> <kbd>C</kbd></dd></div>
+            <div><dt>Interact / hide</dt><dd><kbd>E</kbd></dd></div>
+            <div><dt>Flashlight</dt><dd><kbd>F</kbd></dd></div>
+            <div><dt>Brightness</dt><dd><kbd>[</kbd> <kbd>]</kbd></dd></div>
+            <div><dt>Sensitivity</dt><dd><kbd>−</kbd> <kbd>+</kbd></dd></div>
+            <div><dt>Pause</dt><dd><kbd>P</kbd></dd></div>
+            <div><dt>Restart</dt><dd><kbd>R</kbd></dd></div>
+            <div><dt>Mute</dt><dd><kbd>M</kbd></dd></div>
+            <div><dt>Release mouse</dt><dd><kbd>Esc</kbd></dd></div>
+          </dl>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

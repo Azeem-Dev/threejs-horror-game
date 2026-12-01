@@ -1,0 +1,270 @@
+:root {
+  color-scheme: dark;
+  --ink: #101311;
+  --ivory: #eee5d0;
+  --muted: #c0b6a0;
+  --amber: #d7a464;
+  --line: #c4aa803d;
+  --serif: Baskerville, "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, sans-serif;
+  --mono: "Cascadia Mono", Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: var(--sans);
+}
+
+canvas { display: block; width: 100%; height: 100%; }
+
+#startScreen {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  overflow: auto;
+  padding: clamp(1.5rem, 5vw, 5rem);
+  background:
+    linear-gradient(90deg, #101311 0%, #101311f2 19%, #101311b3 43%, #10131108 82%),
+    linear-gradient(0deg, #101311b3, #1013110a 35%, #10131144);
+}
+
+#startCard {
+  width: min(100%, 34rem);
+  margin-block: auto;
+  padding-inline-start: clamp(1.125rem, 3vw, 2.5rem);
+  border-inline-start: 1px solid var(--line);
+}
+
+#gameTitle {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(4.2rem, min(10vw, 16vh), 9.5rem);
+  font-weight: 400;
+  line-height: .78;
+  letter-spacing: -.075em;
+  text-shadow: 0 .12em .3em #080a08;
+}
+
+.premise {
+  margin: clamp(1.35rem, 4vh, 2.25rem) 0 1.5rem;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 1.9vw, 1.45rem);
+  line-height: 1.4;
+}
+
+#startBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+  min-height: 3rem;
+  padding: .65rem 1rem;
+  border: 1px solid var(--amber);
+  background: var(--amber);
+  color: #211a11;
+  font-family: var(--sans);
+  font-size: .83rem;
+  font-weight: 650;
+  letter-spacing: .04em;
+  cursor: pointer;
+}
+
+#startBtn:hover { background: #edbe81; }
+#startBtn span { font-size: 1.125rem; }
+
+#startBtn:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 4px;
+}
+
+.controls {
+  width: min(100%, 26rem);
+  margin-block-start: clamp(1.5rem, 4vh, 2.75rem);
+  padding-block-start: .75rem;
+  border-block-start: 1px solid var(--line);
+  font-size: .75rem;
+  color: var(--muted);
+}
+
+.controls summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--ivory);
+  letter-spacing: .015em;
+}
+
+.controls dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .46rem 1.4rem;
+  margin: .9rem 0 0;
+}
+
+.controls dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .2rem .5rem;
+}
+
+.controls dd { margin: 0; }
+
+kbd {
+  display: inline-block;
+  min-width: 1.07rem;
+  padding: .08rem .24rem;
+  border: 1px solid var(--line);
+  color: var(--ivory);
+  font: .66rem/1.15 var(--mono);
+  text-align: center;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 48%, #03050473 100%);
+  text-shadow: 0 1px 5px #080908;
+}
+
+body:has(#startScreen:not(.hidden)) #hud { visibility: hidden; }
+
+#objective {
+  position: absolute;
+  inset-block-start: max(1.3rem, env(safe-area-inset-top));
+  inset-inline-start: max(1.4rem, env(safe-area-inset-left));
+  max-width: min(30rem, calc(100vw - 2.8rem));
+  margin: 0;
+  padding-inline-start: .7rem;
+  border-inline-start: 2px solid var(--amber);
+  font-size: .79rem;
+  line-height: 1.4;
+}
+
+#crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #eee5d0b3;
+  box-shadow: 0 0 4px #080908;
+}
+
+#stats {
+  position: absolute;
+  inset-block-end: max(1.15rem, env(safe-area-inset-bottom));
+  inset-inline-start: max(1.4rem, env(safe-area-inset-left));
+  display: grid;
+  gap: .42rem;
+  width: min(12.75rem, calc(100vw - 2.8rem));
+  padding: .65rem .8rem .58rem;
+  border-block-end: 1px solid var(--line);
+  background: #101311d4;
+}
+
+.stat {
+  display: grid;
+  grid-template-columns: 3.1rem 1fr 1.6rem;
+  align-items: center;
+  gap: .45rem;
+  color: var(--muted);
+  font-size: .65rem;
+}
+
+.stat-value {
+  color: var(--ivory);
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.stat meter {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  border: 0;
+  background: transparent;
+}
+
+.stat meter::-webkit-meter-bar {
+  height: 4px;
+  border: 0;
+  border-radius: 0;
+  background: #eee5d032;
+}
+
+.stat meter::-webkit-meter-optimum-value { background: var(--ivory); }
+.stat meter::-moz-meter-bar { background: var(--ivory); }
+.stat meter#healthMeter::-webkit-meter-optimum-value { background: #d79980; }
+.stat meter#healthMeter::-moz-meter-bar { background: #d79980; }
+.stat meter#batteryMeter::-webkit-meter-optimum-value { background: var(--amber); }
+.stat meter#batteryMeter::-moz-meter-bar { background: var(--amber); }
+
+#gameStatus {
+  margin-block-start: .2rem;
+  padding-block-start: .33rem;
+  border-block-start: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .65rem;
+}
+
+#gameStatus:empty { display: none; }
+
+#prompt, #message {
+  position: absolute;
+  inset-inline-start: 50%;
+  max-width: calc(100vw - 2rem);
+  padding: .6rem .85rem;
+  transform: translateX(-50%);
+  background: #101311e8;
+  text-align: center;
+}
+
+#prompt {
+  inset-block-start: calc(50% + 1.3rem);
+  border-block-end: 1px solid var(--amber);
+  font-size: .82rem;
+  white-space: nowrap;
+}
+
+#message {
+  inset-block-start: 18%;
+  width: max-content;
+  border-block-end: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.35;
+}
+
+#message:empty, .hidden { display: none !important; }
+
+@media (max-width: 38rem) {
+  #startScreen {
+    align-items: end;
+    background: linear-gradient(0deg, #101311 0%, #101311ef 44%, #10131143 88%);
+  }
+  #startCard { margin-block: auto 0; }
+  #gameTitle { font-size: clamp(3.6rem, 15vw, 5.75rem); }
+  .controls dl { gap: .42rem .85rem; }
+}
+
+@media (max-height: 39rem) {
+  #startScreen { padding-block: 1.25rem; }
+  #gameTitle { font-size: clamp(3rem, 12vh, 5.25rem); }
+  .premise { margin-block: 1rem; }
+  .controls { margin-block-start: 1rem; }
+}
